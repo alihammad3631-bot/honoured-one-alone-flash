@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>The honoured one</title>
+<meta name="claude:search" content="A single full-screen pop-up card showing the line I am alone flash the honoured one, with a glowing violet style on a dark background.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
+<style>
+/* one card, centred, popping in */
+:root{--bg:#07040f;--card:#130b26;--fg:#f4efff;--accent:#a879ff;--glow:#6a2cff;color-scheme:dark}
+html,body{height:100%}
+body{background:radial-gradient(circle at 50% 45%,#2a1258,var(--bg) 70%);color:var(--fg);display:grid;place-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+main{width:100%;max-width:26rem;padding:3.5rem 1.5rem;box-sizing:border-box;text-align:center;background:var(--card);border:2px solid var(--accent);border-radius:20px;box-shadow:0 0 40px var(--glow),0 0 120px var(--glow);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+h1{margin:0;font:900 clamp(2rem,10vw,3rem)/1.25 Cinzel,Georgia,serif;text-shadow:0 0 18px var(--accent)}
+span{display:block;margin-top:1rem;font-size:2rem;color:var(--accent)}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){main{animation:none}}
+</style>
+<main><h1>I AM ALONE FLASH<br>THE HONOURED ONE<span>:&gt;</span></h1></main>
+</html>
