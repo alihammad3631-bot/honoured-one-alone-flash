@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}</style>
-<title>The honoured one</title>
-<meta name="claude:search" content="A single full-screen pop-up card showing the line I am alone flash the honoured one, with a glowing violet style on a dark background.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alone Flash | The Trial</title>
 <style>
-/* one card, centred, popping in */
-:root{--bg:#07040f;--card:#130b26;--fg:#f4efff;--accent:#a879ff;--glow:#6a2cff;color-scheme:dark}
-html,body{height:100%}
-body{background:radial-gradient(circle at 50% 45%,#2a1258,var(--bg) 70%);color:var(--fg);display:grid;place-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
-main{width:100%;max-width:26rem;padding:3.5rem 1.5rem;box-sizing:border-box;text-align:center;background:var(--card);border:2px solid var(--accent);border-radius:20px;box-shadow:0 0 40px var(--glow),0 0 120px var(--glow);animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
-h1{margin:0;font:900 clamp(2rem,10vw,3rem)/1.25 Cinzel,Georgia,serif;text-shadow:0 0 18px var(--accent)}
-span{display:block;margin-top:1rem;font-size:2rem;color:var(--accent)}
-@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){main{animation:none}}
-</style>
-<main><h1>I AM ALONE FLASH<br>THE HONOURED ONE<span>:&gt;</span></h1></main>
-</html>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;overflow:hidden;color:#f8f4ff;font-family:system-ui,sans-serif;background:radial-gradient(ellipse at 20% 20%,#432078,transparent 45%),radial-gradient(ellipse at 85% 80%,#003f59,transparent 45%),#080610}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff90 1px,transparent 1px);background-size:43px 43px;opacity:.35}
+main{position:relative;width:min(90%,560px);padding:36px 24px;text-align:center;background:linear-gradient(145deg,#201335ee,#100c1dee);border:1px solid #ac82ff;border-radius:28px;box-shadow:0 0 45px #783bff55,inset 0 0 30px #8c4bff22;animation:enter .6s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+.kicker{font-size:.72rem;letter-spacing:.25em;color:#c7a8ff;font-weight:800}h1{font-size:clamp(1.8rem,6vw,3.2rem);line-height:1.15;margin:20px 0;text-shadow:0 0 20px #ad75ff88}strong{color:#d0adff}p{color:#d8cde9;line-height:1.6}button{font:800 1rem system-ui;cursor:pointer;border:0;border-radius:14px;padding:15px 30px;color:white;min-width:100px;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:4px}#yes,.again{background:linear-gradient(120deg,#7044ed,#b045d5);box-shadow:0 5px 24px #984cff66}#no{background:#30263e;border:1px solid #8d789f;position:fixed;z-index:5;transition:left .14s ease,top .14s ease;min-width:80px;padding:12px 20px}.actions{display:flex;justify-content:center;margin-top:25px}.toast{position:fixed;top:12%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:#24133e;border:1px solid #b58aff;border-radius:14px;padding:12px 20px;text-align:center;z-index:10;box-shadow:0 0 24px #a365ff77;pointer-events:none}.reward{font-size:clamp(2.4rem,10vw,5rem);font-weight:900;color:#ffdc78;text-shadow:0 0 24px #ffae4488}.confetti{position:fixed;top:-20px;width:9px;height:15px;pointer-events:none;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="stars"></div>
+<main id="card"><div class="kicker">MINECRAFT • TRUTH TRIAL</div><h1>Would you accept that <strong>ALONE_FLASH</strong> is the best Minecraft PvPer?</h1><p>Choose wisely. The truth is inevitable.</p><div class="actions"><button id="yes">YES</button></div></main>
+<button id="no">NO</button><div id="toast" class="toast" role="status" hidden>LOL kiddo, you can't do this! 😎</div>
+<script>
+const no=document.getElementById('no'),card=document.getElementById('card'),toast=document.getElementById('toast');
+let done=false,started=0,notice=false;
+function place(){const w=no.offsetWidth,h=no.offsetHeight;const x=8+Math.random()*Math.max(0,innerWidth-w-16),y=8+Math.random()*Math.max(0,innerHeight-h-16);no.style.left=x+'px';no.style.top=y+'px';}
+function dodge(){if(done)return;if(!started){started=Date.now();setTimeout(()=>{if(!done){toast.hidden=false;notice=true;setTimeout(()=>{toast.hidden=true},3000)}},2000)}place();}
+function initial(){const yes=document.getElementById('yes');if(!yes)return;const r=yes.getBoundingClientRect();no.style.left=Math.min(innerWidth-no.offsetWidth-8,r.right+12)+'px';no.style.top=(r.top+(r.height-no.offsetHeight)/2)+'px'}
+no.addEventListener('pointerenter',dodge);no.addEventListener('pointerdown',e=>{e.preventDefault();dodge()});no.addEventListener('click',dodge);
+document.getElementById('yes').addEventListener('click',()=>{done=true;no.hidden=true;toast.hidden=true;card.innerHTML='<div class="kicker">TRUTH ACCEPTED</div><h1>Congratulations!</h1><p>So you have finally accepted the truth.</p><div class="reward">1000 Robux</div><p>Ask <strong>Hummm Bhai</strong> for your reward. We will give them to you!</p><p>🏆 Welcome to the truth club.</p><button class="again" onclick="location.reload()">Play again</button>';if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<65;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#bd83ff','#ffdc78','#5ce1ff','#ff70bd'][i%4];c.style.animationDelay=Math.random()*1.2+'s';document.body.append(c);setTimeout(()=>c.remove(),4500)}}});
+window.addEventListener('resize',()=>{if(!done)started?place():initial()});requestAnimationFrame(initial);
+</script></body></html>
